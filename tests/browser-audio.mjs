@@ -58,8 +58,10 @@ function instrument() {
   runButton.disabled = false;
   results.textContent = "Ready. Run checks to verify real playback, opening rest, gains, cancellation, and restart.";
 }
-if (frame.contentDocument?.readyState === "complete" && frame.contentDocument.getElementById("measure")) instrument();
-else frame.addEventListener("load", instrument, { once: true });
+const appUrl = new URL(new URLSearchParams(location.search).get("app") || "../index.html", location.href);
+if (appUrl.origin !== location.origin) throw new Error("Browser checks require a same-origin app.");
+frame.addEventListener("load", instrument, { once: true });
+frame.src = appUrl.href;
 
 runButton.addEventListener("click", async () => {
   runButton.disabled = true;

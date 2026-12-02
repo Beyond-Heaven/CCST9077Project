@@ -1,6 +1,6 @@
 # Local implementation and audio verification
 
-Verified on 2 December 2026. All work remains local; no public or private deployment was created.
+Original implementation verified on 2 December 2026. For the production build and GitHub Pages preparation checked on 3 December 2026, see [release.md](release.md). All work remains local; no public or private deployment was created.
 
 ## Shared trim and assets
 
@@ -51,7 +51,7 @@ Desktop and phone layouts were inspected at 1280, 390, and 320 CSS pixels. A sep
 
 The audio browser checks measured the real output signal and verified scheduling/gains; they were **not a listening assessment of physical speakers or headphones**. A final listening review of balance, musical alignment, piano decay, and restart transients remains for the author. No alternate recordings or generated music were used.
 
-The notes area still contains only the requested neutral placeholder and the three author TODO comments. No explanatory course prose was invented. The selected clef SVG bytes and proportions are unchanged, and their linked attribution is in the footer.
+At the original audio verification, the notes area contained the requested neutral placeholder and the three author TODO comments. The author has since supplied the Explanation & Notes text; the release checks confirm it survives Measure and Refresh. The selected clef SVG bytes and proportions are unchanged, and their linked attribution is in the footer.
 
 ## Files implemented or updated
 
