@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local layout checks · Quantum Phase Lab</title>
+<style>
+  body { font: 16px/1.5 system-ui; color: #f5f6ff; background: #08090f; margin: 16px; }
+  pre { white-space: pre-wrap; }
+  iframe { display: block; border: 0; height: 1000px; }
+</style>
+<h1>Layout verification</h1>
+<pre id="results">Running…</pre>
+<script type="module">
+  const results = [];
+  for (const scale of [1, 2]) {
+    for (const width of [1280, 390, 320]) {
+      const heading = document.createElement('h2');
+      heading.textContent = `${width}px, ${scale * 100}% text size`;
+      const frame = document.createElement('iframe');
+      frame.title = heading.textContent;
+      frame.style.width = `${width}px`;
+      frame.src = '../index.html';
+      document.body.append(heading, frame);
+      await new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
+      const doc = frame.contentDocument;
+      doc.documentElement.style.fontSize = `${16 * scale}px`;
+      doc.getElementById('shake').click();
+      doc.getElementById('phase').value = 1;
+      doc.getElementById('phase').dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+      await new Promise(resolve => frame.contentWindow.requestAnimationFrame(resolve));
+      const overflow = Array.from(doc.querySelectorAll('h1,h2,button,.outcome,.phase-label,.notes,.credits')).filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.id || e.className || e.tagName);
+      results.push({ width, textScale: scale, contentWidth: doc.documentElement.scrollWidth, noHorizontalOverflow: doc.documentElement.scrollWidth <= width, overflowingElements: overflow, controlsAtLeast44px: Array.from(doc.querySelectorAll('input,button')).every(e => e.getBoundingClientRect().height >= 44) });
+      document.getElementById('results').textContent = JSON.stringify(results, null, 2);
+    }
+  }
+</script>
+</html>

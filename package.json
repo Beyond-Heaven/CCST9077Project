@@ -1,0 +1,9 @@
+{
+  "name": "ccst9077-quantum-phase-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

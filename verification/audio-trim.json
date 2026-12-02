@@ -1,0 +1,51 @@
+{
+  "performance": "Bach: Invention No. 5 in E-flat major, BWV 776",
+  "instrument": "Yamaha CLP-845",
+  "sample_rate": 44100,
+  "channels": 2,
+  "bits_per_sample": 16,
+  "start_frame_inclusive": 63316,
+  "end_frame_exclusive": 1138934,
+  "start_seconds": 1.4357369614512472,
+  "end_seconds": 25.826167800453515,
+  "export_frames": 1075618,
+  "duration_seconds": 24.390430839002267,
+  "selection": "50 ms before the first nonzero left-hand sample; 100 ms after the final nonzero sample in either recording (left hand). All nonzero source samples retained.",
+  "processing": "Byte-exact shared PCM slice; no gain changes, fades, resampling, or channel changes.",
+  "tracks": {
+    "gClef": {
+      "hand": "right",
+      "source": "assets/audio/BWV776_Right.WAV",
+      "asset": "assets/audio/bwv776-right-trimmed.wav",
+      "source_frames": 1220129,
+      "source_sha256": "a6ba30d0692c3bb4c89da8af45259c326bd1c21c11c6b5485a494acc6d239ebc",
+      "asset_sha256": "ddeef87c26453c8029e58607cc83461f55ad8adeaf9b6115caf5a784e83d13b5",
+      "pcm_sha256": "78c0c09085908601f0664d48cb907da0412b3bc6a7ed3c8237fa7714f70912dd",
+      "first_nonzero_source_frame": 86797,
+      "first_nonzero_source_seconds": 1.968185941043084,
+      "last_nonzero_source_frame": 1098229,
+      "last_nonzero_source_seconds": 24.90315192743764,
+      "first_nonzero_export_frame": 23481,
+      "first_nonzero_export_seconds": 0.5324489795918367,
+      "byte_exact_source_slice": true
+    },
+    "fClef": {
+      "hand": "left",
+      "source": "assets/audio/BWV776_Left.WAV",
+      "asset": "assets/audio/bwv776-left-trimmed.wav",
+      "source_frames": 1216593,
+      "source_sha256": "14eed1858ab8c247adfbee57b0dd9e4b94a27dbc3bc0e566fd3fa2bea3c3e7d5",
+      "asset_sha256": "08429db57a8fb2bd03cbf794979eb4cbf10790aa7e2c7c777ae9a12b7cdc385b",
+      "pcm_sha256": "ab8ee97ac31428cc35945a93f1b1280a6d33ee7bbea290f3cc12e028ba40a1a3",
+      "first_nonzero_source_frame": 65521,
+      "first_nonzero_source_seconds": 1.4857369614512472,
+      "last_nonzero_source_frame": 1134523,
+      "last_nonzero_source_seconds": 25.726145124716552,
+      "first_nonzero_export_frame": 2205,
+      "first_nonzero_export_seconds": 0.05,
+      "byte_exact_source_slice": true
+    }
+  },
+  "right_hand_entry_delay_frames": 21276,
+  "right_hand_entry_delay_seconds": 0.48244897959183675
+}

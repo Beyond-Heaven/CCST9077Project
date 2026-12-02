@@ -9,6 +9,8 @@ Checked against the Wikimedia Commons file-description pages on 1 December 2026.
 
 Both local SVG files are byte-for-byte copies of the originals, renamed for the project. No tracing, background removal or geometry modification was performed. Both originals already have transparent backgrounds.
 
+The app uses these unchanged files as CSS alpha masks. Presentation colour adjusted with CSS; original proportions and SVG geometry are unchanged. The linked credit is displayed in the site's footer.
+
 ## Conditions for this project
 
 The G-clef is listed as public domain; the source and creator are recorded here as a courtesy.

@@ -1,6 +1,71 @@
-# CCST9077 clef assets
+# Quantum Phase Lab · CCST9077
 
-This package contains the original vector versions of the two clefs selected by the author.
+A small static HTML/CSS/JavaScript app implementing the interaction model in `AGENTS.md`. No dependencies, backend, account, or build step are needed. The author's aligned Yamaha CLP-845 recordings of Bach's Invention No. 5 in E-flat major, BWV 776, are integrated. The author's notes remain to be supplied.
+
+## Run locally
+
+Serve this directory over HTTP, so the browser can load JavaScript modules. With Python installed:
+
+```sh
+python -m http.server 4173 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:4173/ in a browser. To host later, upload `index.html`, `styles.css`, `js/`, `assets/`, and `CLEF_CREDITS.md` together, retaining their relative paths. Deployment has not been performed.
+
+## Checks
+
+With Node.js 20 or newer:
+
+```sh
+node --test tests/*.test.mjs
+```
+
+The tests cover all 18 settings, Hadamard parity and the y sign, exact probabilities and display rounding, invalid settings, endpoint identity, projection, action ordering, immutable Measure state, audio cancellation during loading/decoding/resume, simultaneous starts, exact gains, retries, buffer reuse, and byte-exact audio exports. Unit audio tests use a fake audio context and controllable promises.
+
+For the real browser audio check, serve the repo and open `http://127.0.0.1:4173/tests/browser-audio.html`. Click **Run browser checks**. This plays the actual assets, checks the app's audio graph, and measures the output signal with an analyser. It covers 50/50, each isolated hand, the right-hand opening rest, two restarts, cancellation, full-precision gains, unchanged state/notes, cache reuse, and completion without looping. See `verification/README.md` for results and the distinction between signal checks and listening.
+
+## Files
+
+- `index.html`: four native controls, sphere, prediction, author placeholders, and linked clef credits.
+- `styles.css`: responsive dark theme, shared SVG masks, keyboard focus, and reduced motion.
+- `js/quantum.mjs`: pure phase/state/probability calculations.
+- `js/controller.js`: a shared action dispatcher; stop, update, recompute, render, then optionally play.
+- `js/sphere.js`: fixed orthographic projection and sphere rendering.
+- `js/audio.js`: paired Web Audio buffer playback, cache, gains, and cancellation.
+- `js/audio-config.js`: replaceable track URLs and fixed calibration.
+- `js/app.js`: DOM rendering, native events, and polite announcements.
+- `tests/`: deterministic model, controller, and audio checks.
+
+## Integrated recordings
+
+The author-supplied source files remain unchanged at `assets/audio/BWV776_Right.WAV` and `assets/audio/BWV776_Left.WAV`. Both were inspected on one timeline and trimmed to the same sample range: **[63,316, 1,138,934)** at 44,100 Hz, or **1.435736961–25.826167800 seconds**. Each export contains **1,075,618 stereo sample frames**, lasting **24.390430839 seconds**. All nonzero source samples are retained, with 50 ms of original silence before the left-hand attack and 100 ms after the final nonzero tail sample.
+
+The app's relative URLs in `js/audio-config.js` map the right hand to G-clef/treble and the left hand to F-clef/bass:
+
+```js
+export const AUDIO_TRACKS = Object.freeze({
+  gClef: new URL("../assets/audio/bwv776-right-trimmed.wav", import.meta.url),
+  fClef: new URL("../assets/audio/bwv776-left-trimmed.wav", import.meta.url),
+});
+```
+
+The first nonzero left-hand frame occurs at 0.050000 seconds in the exports; the right hand enters at 0.532448980 seconds. Their **21,276-frame / 0.482448980-second** separation is unchanged from the sources, consistent with the author's approximate 0.47-second cross-check. No normalization, fades, channel conversion, or resampling was applied to the WAVs. Both retain stereo, 44.1 kHz, 16-bit PCM and the original relative levels.
+
+Both buffers start at offset zero on the same audio clock and play once. Gains use the unrounded probabilities directly; both fixed reference gains and the shared master gain are 1. At a zero probability that voice is silent. The browser may decode to its audio device's sample rate; this does not alter the stored assets or their shared timing.
+
+Every control action invalidates pending starts and stops existing sources. Measure restarts the pair and preserves the phase, shake, sphere, and prediction. Refresh resets settings without discarding decoded buffers. The module still supports a missing-audio configuration and refuses a one-track mixture if either file is missing or fails.
+
+To reproduce the exact exports, run `python tools/trim_audio.py` (standard library only). `verification/audio-trim.json` records sample boundaries, attack timing, and SHA-256 hashes. `tools/inspect_audio.py` optionally regenerates the shared waveform plot and analysis; only this inspection helper needs NumPy and Matplotlib, not the app or its tests.
+
+The weighted audio represents predicted probabilities; one actual quantum measurement produces one outcome. The mix is not a sampled measurement and its percentages do not imply exact perceived loudness.
+
+## Add the author's notes
+
+Replace the neutral placeholder in the `Analysis & Notes` article in `index.html`. The comments `TODO_AUTHOR_ANALYSIS`, `TODO_AUTHOR_COMMENTS`, and `TODO_AUTHOR_EXPLANATIONS` mark insertion points. The article supports normal HTML prose, headings, lists, links, and native MathML; no equation-rendering library is required. Controls update only specific workspace elements and never replace the article.
+
+## Selected clef assets
+
+The original vector versions of the two clefs selected by the author are preserved:
 
 - assets/clefs/g-clef.svg: G-clef / treble voice / top pole.
 - assets/clefs/f-clef.svg: F-clef / bass voice / bottom pole.

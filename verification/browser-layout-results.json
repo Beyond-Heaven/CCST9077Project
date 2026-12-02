@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02",
+  "browser": "Codex in-app browser (Chromium)",
+  "results": [
+    { "width": 1280, "textScale": 1, "contentWidth": 1265, "noHorizontalOverflow": true, "overflowingElements": [], "controlsAtLeast44px": true },
+    { "width": 390, "textScale": 1, "contentWidth": 375, "noHorizontalOverflow": true, "overflowingElements": [], "controlsAtLeast44px": true },
+    { "width": 320, "textScale": 1, "contentWidth": 305, "noHorizontalOverflow": true, "overflowingElements": [], "controlsAtLeast44px": true },
+    { "width": 1280, "textScale": 2, "contentWidth": 1265, "noHorizontalOverflow": true, "overflowingElements": [], "controlsAtLeast44px": true },
+    { "width": 390, "textScale": 2, "contentWidth": 375, "noHorizontalOverflow": true, "overflowingElements": [], "controlsAtLeast44px": true },
+    { "width": 320, "textScale": 2, "contentWidth": 305, "noHorizontalOverflow": true, "overflowingElements": [], "controlsAtLeast44px": true }
+  ]
+}

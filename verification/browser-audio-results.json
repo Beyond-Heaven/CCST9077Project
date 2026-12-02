@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-02",
+  "browser": "Codex in-app browser (Chromium)",
+  "status": "passed",
+  "checks": 11,
+  "contexts": 1,
+  "decodedBuffers": 2,
+  "decodedSampleRate": 48000,
+  "decodedFramesPerTrack": 1170740,
+  "results": [
+    { "name": "Refresh cancels a real pending load; both WAVs decode and stay cached", "passed": true },
+    { "name": "50/50: synchronized stereo playback at offset zero; displayed state unchanged", "passed": true, "gains": [0.5, 0.5], "outputRms": 0.018585640511364087 },
+    { "name": "Measure restart 1 stops/disconnects the old pair and restarts at zero", "passed": true },
+    { "name": "Measure restart 2 stops/disconnects the old pair and restarts at zero", "passed": true },
+    { "name": "100% G plays the right hand and preserves its opening rest", "passed": true, "gains": [1, 0], "openingRestRms": 0, "afterEntryRms": 0.02599116983565686 },
+    { "name": "Magic shake stops both voices", "passed": true },
+    { "name": "100% F plays the left hand near the beginning", "passed": true, "gains": [0, 1], "earlyOutputRms": 0.06796995503163931 },
+    { "name": "Phase input at the same setting stops both voices", "passed": true },
+    { "name": "Unrounded fractional gains", "passed": true, "gains": [0.8535533905932737, 0.1464466094067262] },
+    { "name": "Refresh resets settings and preserves notes/cache", "passed": true },
+    { "name": "Full 24.390431-second playback finishes once and disconnects both voices", "passed": true }
+  ],
+  "listeningAssessment": "Real Web Audio output signal measured using an analyser. Physical speaker/headphone sound quality was not assessed by listening."
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090f">
+  <meta name="description" content="An interactive quantum phase lab for the HKU CCST9077 course project.">
+  <title>Quantum Phase Lab · CCST9077</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+
+<body>
+  <main class="lab">
+    <header class="lab-header">
+      <div>
+        <p class="eyebrow">CCST9077 PROJECT</p>
+        <h1>QUANTUM <span>PHASE</span> LAB</h1>
+      </div>
+      <svg class="header-orbit" viewBox="0 0 80 64" aria-hidden="true">
+        <ellipse cx="40" cy="32" rx="31" ry="15" transform="rotate(-36 40 32)" />
+        <ellipse cx="40" cy="32" rx="31" ry="15" transform="rotate(36 40 32)" />
+        <circle cx="40" cy="32" r="4" />
+      </svg>
+    </header>
+
+    <div class="workspace">
+      <section class="sphere-card card" aria-labelledby="sphere-heading">
+        <div class="card-heading">
+          <h2 id="sphere-heading">Visualization</h2>
+          <span id="shake-status" class="shake-status">Shake off</span>
+        </div>
+        <div id="sphere" class="sphere-stage" role="img"
+          aria-label="Visualization. Top: G-clef, treble voice. Bottom: F-clef, bass voice. Treble voice: 50 percent. Bass voice: 50 percent.">
+          <svg id="sphere-svg" viewBox="0 0 520 520" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="sphere-fill" cx="34%" cy="24%" r="80%">
+                <stop offset="0" stop-color="#373857" stop-opacity=".65" />
+                <stop offset=".68" stop-color="#23263f" stop-opacity=".5" />
+                <stop offset="1" stop-color="#10121e" stop-opacity=".9" />
+              </radialGradient>
+              <radialGradient id="sphere-halo">
+                <stop offset="0" stop-color="#6357ff" stop-opacity=".13" />
+                <stop offset="1" stop-color="#6357ff" stop-opacity="0" />
+              </radialGradient>
+              <filter id="vector-glow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="4" />
+              </filter>
+            </defs>
+            <circle cx="260" cy="260" r="236" fill="url(#sphere-halo)" />
+            <circle cx="260" cy="260" r="170" fill="url(#sphere-fill)" class="sphere-outline" />
+            <g id="sphere-rear" class="sphere-grid sphere-grid--rear"></g>
+            <g id="sphere-axes" class="sphere-axes"></g>
+            <g id="sphere-front" class="sphere-grid sphere-grid--front"></g>
+            <g id="sphere-poles" class="sphere-poles"></g>
+            <g id="state-vector" class="state-vector">
+              <line id="vector-line" x1="260" y1="260" x2="407.224" y2="289.072" />
+              <circle id="vector-halo" cx="407.224" cy="289.072" r="10" filter="url(#vector-glow)" />
+              <polygon id="vector-head" />
+              <circle cx="260" cy="260" r="4" class="vector-origin" />
+            </g>
+          </svg>
+          <span class="clef clef--g pole-clef pole-clef--g" aria-hidden="true"></span>
+          <span class="clef clef--f pole-clef pole-clef--f" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="controls-card card" aria-label="Phase and measurement controls">
+        <div class="phase-control">
+          <div class="phase-label">
+            <label for="phase">Phase <span class="math">φ</span></label>
+            <output id="phase-value" for="phase" aria-hidden="true">0</output>
+          </div>
+          <input id="phase" type="range" min="0" max="8" step="1" value="0" aria-valuetext="0 radians">
+          <div class="phase-ticks" aria-hidden="true">
+            <span>0</span><span>π/2</span><span>π</span><span>3π/2</span><span>2π</span>
+          </div>
+        </div>
+
+        <div class="shake-control">
+          <div class="button-pair">
+            <button id="shake" class="button button--shake" type="button" aria-pressed="false"
+              aria-describedby="shake-hint">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6Z" />
+              </svg>
+              <span>Magic shake</span>
+            </button>
+            <button id="refresh" class="button button--refresh" type="button">Refresh</button>
+          </div>
+          <p id="shake-hint" class="hint">Click again to undo the shake</p>
+        </div>
+
+        <div class="prediction" role="group" aria-labelledby="prediction-heading">
+          <h2 id="prediction-heading">Predicted outcomes</h2>
+          <p id="prediction-description" class="sr-only">Treble voice: 50 percent. Bass voice: 50 percent.</p>
+          <div class="prediction-values" aria-hidden="true">
+            <span class="outcome"><span id="g-percentage">50%</span><span class="clef clef--g"></span></span>
+            <span class="outcome"><span id="f-percentage">50%</span><span class="clef clef--f"></span></span>
+          </div>
+          <div class="balance-track" aria-hidden="true"><span id="g-balance"></span></div>
+        </div>
+
+        <div class="measure-control">
+          <button id="measure" class="button button--measure" type="button">
+            <svg class="play-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+              <circle cx="22" cy="22" r="20" />
+              <path d="M16.8 13 32.388 22 16.8 31Z" />
+            </svg>
+            <span>Measure</span>
+          </button>
+          <p id="audio-status" class="audio-status"></p>
+        </div>
+      </section>
+    </div>
+
+    <article class="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Explanation &amp; Notes</h2>
+      <div class="notes-content">
+        <!-- TODO_AUTHOR_ANALYSIS -->
+        <p>The project uses music to illustrate quantum ideas. The treble (upper voice) and
+          bass (lower voice) represent two orthogonal (opposite) quantum states, and the prepared state is a
+          superposition of the two states, with a
+          controllable phase. Without the magic shake, the measurement will always result in classical 50-50
+          probabilities, but with the shake enabled, the phase will take effect in the outcome. The resultant music is a
+          combination of treble and bass voices based on the outcome distribution. </p>
+        <p>The music piece is an excerpt of Bach's BWV776, a polyphony. Polyphony is a musical
+          texture with two or more simultaneous, independent melodic lines, where each voice or instrument has its own
+          distinct rhythm and contour while fitting together harmonically. It can be seen as a musical analogy of the
+          concept of superposition. The audio is recorded from the author's own performance. </p>
+        <!-- TODO_AUTHOR_COMMENTS -->
+        <!-- TODO_AUTHOR_EXPLANATIONS -->
+      </div>
+    </article>
+
+    <footer class="credits">
+      <p><a href="https://commons.wikimedia.org/wiki/File:GClef.svg">G clef (GClef.svg)</a> by <a
+          href="https://commons.wikimedia.org/wiki/User:%E3%81%A3">っ</a>, public domain.
+        <a href="https://commons.wikimedia.org/wiki/File:FClef.svg">F clef (FClef.svg)</a> by <a
+          href="https://commons.wikimedia.org/wiki/User:%E3%81%A3">っ</a>, <a
+          href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>.
+      </p>
+      <p>Original SVG geometry unchanged. Presentation colour adjusted with CSS.</p>
+    </footer>
+    <p id="action-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript>
+      <p class="noscript">Enable JavaScript to use the phase controls and measurement prediction.</p>
+    </noscript>
+  </main>
+</body>
+
+</html>
